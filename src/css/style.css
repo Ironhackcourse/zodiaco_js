@@ -1,0 +1,298 @@
+/* ==========================================================================
+   1. VARIABLES Y CONFIGURACIÓN GLOBAL
+   ========================================================================== */
+:root {
+    --red: #e84c3d;
+    --grey: #e4e2e2;
+    --dark-blue: #2c3e50;
+    --light-bg: #f4f7f6;
+    --border-color: #e0e0e0;
+
+    /* Buenas prácticas: Escalar tipografías fluidas y transiciones */
+    --transition-smooth: background 0.3s ease, border-color 0.3s ease;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--light-bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.25rem;
+    /* 20px */
+}
+
+
+/* ==========================================================================
+   2. COMPONENTES COMPARTIDOS (Esenciales para Ejercicios Mascota y Zodiaco)
+   ========================================================================== */
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 600px;
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+    color: var(--dark-blue);
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.exercise {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    align-items: center;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    border-left: 5px solid #3498db;
+}
+
+/* Elementos de Formulario Comunes */
+input,
+select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    margin-bottom: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: var(--transition-smooth);
+}
+
+input:focus,
+select:focus {
+    border-color: #3498db;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+}
+
+button {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    width: 100%;
+    transition: var(--transition-smooth);
+}
+
+button:hover {
+    background-color: #2980b9;
+}
+
+.btn-diagnostico {
+    background: #27ae60;
+}
+
+.btn-diagnostico:hover {
+    background: #219653;
+}
+
+.btn-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+}
+
+/* UI de Resultados */
+.question-group {
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed #eee;
+    width: 100%;
+}
+
+.result-box,
+.result {
+    margin: 15px 0;
+    padding: 15px;
+    border-radius: 8px;
+    background: #f9f9f9;
+    color: var(--dark-blue);
+    text-align: center;
+    min-height: 1.2em;
+    width: 100%;
+}
+
+.text-result {
+    margin-top: 10px;
+    font-weight: bold;
+    color: #e74c3c;
+}
+
+
+
+.btn-diagnostico {
+    background: #27ae60;
+    font-weight: bold;
+}
+
+.btn-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+
+/* ==========================================================================
+   3. COMPONENTE: CINE & TICKET (Optimizado y Responsivo)
+   ========================================================================== */
+
+.cine {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    padding: 20px 0;
+}
+
+.ticket {
+    display: flex;
+    /* Senior: Permitimos que las partes izquierda y derecha se alineen fluidamente */
+    width: 100%;
+    max-width: 450px;
+    /* Evita que el ticket se estire infinitamente en pantallas grandes */
+    min-height: 13rem;
+    /* Cambiado a min-height para que crezca si el texto es grande */
+    position: relative;
+    /* border: 1px solid #000; */
+    border-radius: 8px;
+    overflow: hidden;
+    /* Limpia los fondos degradados con los bordes redondeados */
+    background: linear-gradient(to bottom, var(--red) 0%, var(--red) 28%, var(--grey) 28%, var(--grey) 100%);
+}
+
+.ticketLeft {
+    width: 73%;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+}
+
+.ticketRight {
+    width: 27%;
+    border-left: .18rem dashed #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+
+/* Enganches circulares del ticket (Corte de entrada) */
+.ticketRight::before,
+.ticketRight::after {
+    content: "";
+    position: absolute;
+    width: 1rem;
+    height: 1rem;
+    background: #ffffff; /* Debe coincidir con el fondo exterior para simular el calado */
+    border-radius: 50%;    
+}
+
+.ticketRight::before { top: -0.5rem; }
+.ticketRight::after { bottom: -0.5rem; }
+
+
+/* Tipografías internas del ticket */
+.ticket-title {
+    font-size: 1.3rem;
+    color: white;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.ticket-title span {
+    font-weight: 300;
+    opacity: 0.9;
+}
+
+/* Senior: Grid Layout para la metadata del ticket */
+.ticket-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.6rem;
+    margin-top: auto; /* Empuja los detalles al fondo del ticket */
+}
+
+/* Estilización semántica y limpia de las etiquetas */
+.ticket-meta-block {
+    text-transform: uppercase;
+}
+
+.ticket-meta-block h4 {
+    font-size: 0.85rem;
+    color: #333333;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.ticket-meta-block span {
+    font-size: 0.65rem;
+    color: #7f8c8d;
+    display: block;
+}
+
+/* Forzar que el título de la película ocupe ambas columnas si es largo */
+.ticket-meta-block.full-width {
+    grid-column: span 2;
+}
+
+/* Icono del Ojo (Optimizado) */
+.eye {
+    position: relative;
+    width: 2.2rem;
+    height: 1.5rem;
+    background: #fff;
+    border-radius: 50% / 60%; /* Reemplazo de la sintaxis obsoleta */
+}
+
+.eye::before {
+    content: "";
+    position: absolute;
+    width: 1rem;
+    height: 1rem;
+    background: var(--red);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.eye::after {
+    content: "";
+    position: absolute;
+    width: 0.4rem;
+    height: 0.4rem;
+    background: #fff;
+    border-radius: 50%;
+    top: 35%;
+    left: 35%;
+}

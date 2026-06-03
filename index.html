@@ -1,11 +1,75 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Zodiaco</title>
-</head>
-<body>
+    <link rel="stylesheet" href="src/css/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Ejercicios</h1>
+
+      <div class="exercise card">
+
+        <div class="cine">
+
+          <div class="ticket ticketLeft">
+            <h3 class="ticket-title">Ejercicio <span>Cinema</span></h3>
+            <div class="ticket-info-grid">
+              <div class="ticket-meta-block full-width">
+                <span>movie</span>
+                <h4>Titulo de entrada</h4>
+              </div>
+              <div class="ticket-meta-block full-width">
+                <span>name</span>
+                <h4>Vladimir Kudinov</h4>
+              </div>
+              <div class="ticket-meta-block">
+                <span>seat</span>
+                <h4>156</h4>
+              </div>
+              <div class="ticket-meta-block">
+                <span>time</span>
+                <h4>12:00</h4>
+              </div>
+            </div>
+          </div>
+          <div class="ticket ticketRight">
+            <div class="eye"></div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="exercise card">
+    <h2>Zodiaco</h2>
+    <p>Selecciona tu signo y descubre qué te depara el destino esta semana:</p>
     
-</body>
+    <select id="signo-selector">
+        <option value="" disabled selected>-- Elige tu signo --</option>
+        <option value="aries">Aries</option>
+        <option value="taurus">Tauro</option>
+        <option value="gemini">Géminis</option>
+        <option value="cancer">Cáncer</option>
+        <option value="leo">Leo</option>
+        <option value="virgo">Virgo</option>
+        <option value="libra">Libra</option>
+        <option value="scorpio">Escorpio</option>
+        <option value="sagittarius">Sagitario</option>
+        <option value="capricorn">Capricornio</option>
+        <option value="aquarius">Acuario</option>
+        <option value="pisces">Piscis</option>
+    </select>
+
+    <button id="btn-prediccion">Consultar Destino</button>
+
+    <div id="zodiaco-result" class="result-box">
+        Elige un signo para leer la predicción...
+    </div>
+    </div>
+    </div>
+    <script src="src/js/appZodiac.js"></script>
+  </body>
 </html>
